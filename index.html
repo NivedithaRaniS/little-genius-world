@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 Little Genius World</title>
+
+    <style>
+        /* ================= 🌈 BODY ================= */
+        body {
+            font-family: "Comic Sans MS", cursive, sans-serif;
+
+            /* ✅ Background image */
+            background: url('https://images.unsplash.com/photo-1588072432836-e10032774350') no-repeat center center fixed;
+            background-size: cover;
+
+            color: black;
+            margin: 0;
+            padding: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        /* ✅ Overlay (FIXED layering issue) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 0;
+        }
+
+        /* ✅ Ensure content is above overlay */
+        #content {
+            position: relative;
+            color: red;
+            z-index: 1;
+        }
+
+        /* ================= 🧠 TEXT ================= */
+        h1, h2, h3 {
+            text-align: center;
+            color: red;
+        }
+
+        p, span {
+            color: red;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        /* ================= 🔘 BUTTONS ================= */
+        button {
+            margin: 6px;
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            background: linear-gradient(45deg, #ffcc00, #ff9900);
+            color: black;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            justify-content: center; 
+        }
+
+        /* ================= 🧊 GRID ================= */
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        /* ================= 🧾 CARDS ================= */
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            width: 220px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.1);
+            background: #f5f5f5;
+        }
+
+        /* ================= ⚽ BALL GAME ================= */
+        #ballArea {
+            margin: 20px auto;
+            width: 300px;
+            height: 300px;
+            position: relative;
+            background: rgba(255,255,255,0.6);
+            border-radius: 10px;
+        }
+
+        #ball {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: red;
+            cursor: pointer;
+        }
+
+        /* ================= 🧮 INPUT ================= */
+        #ans,
+        #testAns {
+            width: 140px;
+            font-size: 18px;
+            text-align: center;
+            padding: 8px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        /* ================= 🔐 LOGIN PAGE ================= */
+        .login-box {
+            background: rgba(255, 255, 255, 0.92);
+            max-width: 360px;
+            margin: 70px auto;
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+        }
+
+        .login-box h1 {
+            color: red;
+        }
+
+        .login-box p {
+            color: #333;
+        }
+
+        .login-box input {
+            width: 90%;
+            margin: 8px 0;
+            padding: 12px;
+            border: 2px solid #ffcc00;
+            border-radius: 10px;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+        }
+
+        .login-box input:focus {
+            border-color: #ff9900;
+        }
+
+        #loginMsg {
+            color: red;
+            font-size: 16px;
+            min-height: 20px;
+        }
+
+        /* ================= 🌙 DARK MODE ================= */
+        .dark {
+            background: #111 !important;
+            color: white;
+        }
+
+        .dark .card {
+            background: rgba(0,0,0,0.6);
+            color: white;
+        }
+
+        .dark button {
+            background: linear-gradient(45deg, #444, #222);
+            color: white;
+        }
+
+        .dark .login-box {
+            background: rgba(0,0,0,0.75);
+            color: white;
+        }
+
+        .dark .login-box p {
+            color: white;
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="showLogin()">
+
+    <!-- ✅ Main container -->
+    <div id="content"></div>
+
+    <!-- ✅ Script -->
+   <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyBMFPlWfztkCfEC2Q5nPjvtmUtyS-aAbt4",
+        authDomain: "little-genius-world-4f1e7.firebaseapp.com",
+        projectId: "little-genius-world-4f1e7",
+        storageBucket: "little-genius-world-4f1e7.firebasestorage.app",
+        messagingSenderId: "508068804972",
+        appId: "1:508068804972:web:ba41c02e5cf55692725b49",
+        measurementId: "G-T0X3ZFMQ3R"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+</script>
+
+<script src="script.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+/* ================= 🌈 BODY BACKGROUND ================= */
+body {
+    margin: 0;
+    font-family: "Comic Sans MS", cursive, sans-serif;
+    background: linear-gradient(to top, #a1c4fd, #c2e9fb);
+    overflow-x: hidden;
+    color: black;
+    transition: 0.4s;
+}
+
+/* ================= ☁️ CLOUD ANIMATION ================= */
+.cloud {
+    position: fixed;
+    top: 50px;
+    width: 200px;
+    opacity: 0.7;
+    animation: moveClouds 60s linear infinite;
+    z-index: -1;
+}
+
+.cloud:nth-child(2) {
+    top: 120px;
+    animation-duration: 90s;
+}
+
+@keyframes moveClouds {
+    from { left: -200px; }
+    to { left: 100%; }
+}
+
+/* ================= 🧠 TEXT ================= */
+h1, h2, h3 {
+    text-align: center;
+}
+
+/* ================= 🌟 MAIN CONTENT CENTER ================= */
+#content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ================= 🔘 BUTTONS ================= */
+button {
+    margin: 8px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    background: linear-gradient(45deg, #ffcc00, #ff9900);
+    color: black;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+button:hover {
+    transform: scale(1.1);
+    align-items: center;
+}
+
+/* ================= 🧩 GRID ================= */
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* ================= 🎴 CARDS ================= */
+.card {
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    width: 220px;
+    cursor: pointer;
+    color: red;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* ================= 🖼️ IMAGE ================= */
+.dashboard-img {
+    display: block;
+    margin: 20px auto;
+    width: 300px;
+    max-width: 90%;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+/* ================= ⚽ BALL GAME ================= */
+#ballArea {
+    margin: 20px auto;
+    width: 300px;
+    height: 300px;
+    position: relative;
+    background: rgba(255,255,255,0.4);
+    border-radius: 10px;
+}
+
+#ball {
+    width: 60px;
+    height: 60px;
+    background: red;
+    border-radius: 50%;
+    position: absolute;
+    cursor: pointer;
+}
+
+/* ================= ⭐ STAR BOX ================= */
+#starBox {
+    text-align: center;
+    font-size: 22px;
+    margin: 10px;
+}
+
+/* ================= 🔐 LOGIN PAGE ================= */
+.login-box {
+    background: rgba(255, 255, 255, 0.92);
+    width: 360px;
+    max-width: 90%;
+    margin-top: 70px;
+    padding: 25px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+}
+
+.login-box h1 {
+    color: red;
+}
+
+.login-box p {
+    color: #333;
+    font-size: 18px;
+}
+
+.login-box input {
+    width: 90%;
+    margin: 8px 0;
+    padding: 12px;
+    border: 2px solid #ffcc00;
+    border-radius: 10px;
+    font-size: 16px;
+    text-align: center;
+    outline: none;
+}
+
+.login-box input:focus {
+    border-color: #ff9900;
+}
+
+#loginMsg {
+    color: red;
+    font-size: 16px;
+    min-height: 20px;
+}
+
+/* ================= 🧮 INPUTS ================= */
+#ans,
+#testAns {
+    width: 140px;
+    font-size: 18px;
+    text-align: center;
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+}
+
+/* ================= 🌙 DARK MODE ================= */
+.dark {
+    background: #1e1e1e;
+    color: white;
+}
+
+.dark .card {
+    background: rgba(0,0,0,0.5);
+}
+
+.dark button {
+    background: linear-gradient(45deg, #444, #222);
+    color: white;
+}
+
+.dark .login-box {
+    background: rgba(0,0,0,0.75);
+    color: white;
+}
+
+.dark .login-box p {
+    color: white;
+}
+
+/* ================= 🏠 MENU CENTER FIX ================= */
+/* ================= 🏠 MENU HORIZONTAL BUTTONS ================= */
+.menu-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    margin-top: 20px;
+    max-width: 1000px;
+}
+
+.menu-container button {
+    width: auto;
+    min-width: 150px;
+    max-width: 90%;
+}
